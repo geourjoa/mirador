@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useMemo } from 'react';
+import { useContext, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { styled } from '@mui/material/styles';
 import GlobalStyles from '@mui/material/GlobalStyles';
@@ -108,9 +108,7 @@ export function WorkspaceMosaic({
     return undefined;
   }, [normalizedLayout, windowIds, updateWorkspaceMosaicLayout]);
 
-  // Use memoized empty arrays to prevent default controls from rendering
-  const toolbarControls = useMemo(() => [], []);
-  const additionalControls = useMemo(() => [], []);
+  const toolbarControls = [];
 
   const tileRenderer = (id, path) => {
     if (!windowIds.includes(id)) return null;
@@ -119,7 +117,7 @@ export function WorkspaceMosaic({
     return (
       <MosaicWindow
         toolbarControls={toolbarControls}
-        additionalControls={additionalControls}
+        additionalControls={null}
         path={path}
         windowId={id}
         renderPreview={RenderPreview}
