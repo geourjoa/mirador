@@ -117,7 +117,6 @@ export function WorkspaceMosaic({
     return (
       <MosaicWindow
         toolbarControls={toolbarControls}
-        additionalControls={null}
         path={path}
         windowId={id}
         renderPreview={RenderPreview}
