@@ -87,7 +87,7 @@ export const setupIntegrationTestViewer = (config, plugins) => {
 
     // Wait for the viewer to render
     expect(await screen.findByTestId('mirador')).toBeInTheDocument();
-    expect(await screen.findByRole('main')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Workspace')).toBeInTheDocument();
 
     await failIfErrorDialogPresent({ waitForRole: 'main' });
 
